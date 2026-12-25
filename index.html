@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economic Prosperity and Population Health in the Americas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#171717;font:14px "Segoe UI",Arial,sans-serif;--muted:#514f49;--line:#ccc8ba;--accent:#164ab7}
+main{width:min(1660px,95%);margin:auto}.flex,.tools,.label,.key,footer{display:flex;align-items:center;gap:12px}.flex,footer{justify-content:space-between}
+svg{display:block}button,select{font:600 13px "Segoe UI",Arial;color:inherit;background:white;border:1px solid #bebbb0;border-radius:8px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:#164ab7}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1.3px}h2{font-size:19px;letter-spacing:-.5px}p,footer,.key,.label{color:var(--muted)}p{margin-top:6px}.intro{margin:30px 0 24px}.tools select{padding:11px 15px;min-width:100px}.tools select:first-child{min-width:160px}
+#cards,.charts{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}.charts{grid-template-columns:minmax(0,1fr);margin-top:18px}
+article,section{background:white;border:1px solid var(--line);border-radius:15px;padding:22px 24px;box-shadow:0 2px 4px #16324c04}article{position:relative;overflow:hidden}.label{font-weight:600;gap:9px}.label svg{background:color-mix(in srgb,currentColor 10%,white);border-radius:8px;padding:6px;width:31px;height:31px}.number{font-size:32px;font-weight:650;letter-spacing:-1px;margin:8px 0}.number small{font-size:16px;color:var(--muted);letter-spacing:0;font-weight:400}.change{font-size:12px;color:var(--muted)}.change b{color:#171717;background:#ffda4c;border-radius:5px;padding:3px 6px;margin-right:6px}
+.key{font-size:12px;flex-wrap:wrap;gap:8px 16px;margin:20px 0 6px}.key span{display:flex;align-items:center;gap:6px}i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.time{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:18px}.time button{background:#cb2c1e;color:white;border:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;padding:0}.time strong{font-size:21px}.track{flex:1;min-width:0}input{width:100%;accent-color:var(--accent);margin:0;cursor:pointer}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+footer{padding:18px 0 28px;font-size:12px;flex-wrap:wrap}a{color:inherit}#tip{position:fixed;background:#151515;color:white;pointer-events:none;padding:12px 16px;border-radius:10px;line-height:1.7;font-size:13px;box-shadow:0 5px 20px #0002}#tip b{font-size:15px}
+@media(max-width:960px){.charts{grid-template-columns:1fr}article,section{padding:17px}.number{font-size:26px}.intro{flex-wrap:wrap}}
+@media(max-width:700px){#cards{grid-template-columns:1fr;gap:8px}article{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px}.number{margin:0;font-size:22px}.change{grid-column:1/-1;margin:5px 0 0 40px}.intro{margin:20px 0}.tools{width:100%}.tools select:first-child{flex:1}.key{font-size:11px}.time{gap:9px}section{padding:15px}.charts{grid-template-columns:minmax(0,1fr)}.ticks span:nth-child(even):not(:last-child){display:none}.ticks span:nth-child(11){display:none}}
+
+
+.charts section{min-width:0;padding:19px 21px}
+.time{border:0;background:white;border-radius:14px;padding:14px 24px;margin-top:18px;border:1px solid var(--line)}
+#map{width:100%;height:clamp(540px,65vw,880px);margin-top:12px}
+.mapbox{position:relative;background:#fcf4e2;border-radius:10px}
+
+
+.land{stroke:white;stroke-width:.65;stroke-linejoin:round;transition:fill .25s ease-in-out}
+.active{cursor:pointer}
+.tile text{text-anchor:middle;pointer-events:none;font-family:"Segoe UI",sans-serif}
+.tile .name{font-weight:600}
+.tile .value{font-size:26px;font-weight:700}
+.tile:focus{outline:none}
+.tile.linked .land,.tile:focus-visible .land{stroke:#171717;stroke-width:4}
+@media(min-width:961px){.mapbox{padding-left:30px}}
+
+.ranks{margin-top:18px}
+.ranks .flex{margin-bottom:12px}
+@media(max-width:960px){.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#map{height:auto;aspect-ratio:418/454}.charts section,.ranks{padding:14px}.time{padding:12px}.ranks h2{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.land{transition:none}}
+
+#map{overflow:visible}
+
+
+body{background:#e3eff3;isolation:isolate}
+article,section,.time{background:rgba(255,255,255,.91)}
+.charts section{background:rgba(255,253,244,.60)}
+
+.mapbox{background:transparent}
+.intro p,footer{color:#34342e}
+footer{background:#fffaf0da;padding:12px 16px;margin:16px 0;border-radius:10px}
+
+.charts .ranks{margin-top:0;min-width:0;min-height:0;gap:clamp(9px,1.5cqh,15px)}
+@media(min-width:961px){
+ .intro{margin:16px 0}
+ h1{font-size:32px}
+ .intro p{margin-top:2px}
+ #cards,.charts{gap:14px}
+ article{padding:13px 20px 15px}
+ .number{font-size:28px;margin:3px 0 6px}
+ 
+ .time{padding:9px 20px;margin-top:14px}
+ .charts{grid-template-columns:minmax(0,1fr) clamp(355px,32vw,510px);margin-top:14px}
+ .charts section{padding:15px 18px}
+ .charts .ranks{display:flex;flex-direction:column;min-height:0}
+ .ranks .flex{display:grid;grid-template-columns:1fr auto;gap:12px}
+ 
+ 
+ #map{height:clamp(480px,calc(100vh - 397px),min(880px,59vw));margin-top:6px}
+ 
+ footer{margin:12px 0;padding:10px 14px}
+}
+@media(min-width:961px) and (max-height:820px){
+ .intro{margin:10px 0}.intro h1{font-size:27px}
+ .time,.charts{margin-top:10px}
+ article{padding:9px 16px 12px}
+ .number{font-size:25px;margin:2px 0 4px}
+ .time{padding:6px 16px}
+ .charts section{padding:12px 16px}
+ #map{height:clamp(426px,calc(100vh - 341px),480px)}
+}
+
+html,body{height:100%;overflow:hidden}
+body{background:#d0d0d0}
+main{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;height:100dvh;gap:clamp(8px,1.3vh,14px);padding:clamp(8px,1.5vh,16px) 0;box-sizing:border-box}
+main .intro,main .time,main .charts,main footer{margin:0}
+main footer{padding:6px 10px;gap:3px 12px;font-size:11px}
+.charts{min-height:0;grid-template-rows:minmax(0,1fr)}
+.charts section{display:flex;flex-direction:column;min-height:0}
+.mapbox{min-height:0;flex:1;margin-top:6px;display:flex;flex-direction:column}
+#map{flex:1;min-height:0;height:0;margin:0;aspect-ratio:auto}
+.charts .ranks{display:flex;flex-direction:column}
+
+#switchView{display:none}
+@media(min-width:961px){
+ 
+ .charts>section:first-child p{display:none}
+}
+@media(max-height:740px) and (min-width:961px){
+ .intro p,.change{display:none}
+ article{padding:8px 14px;display:flex;align-items:center;gap:12px}
+ .number{font-size:22px;margin:0}
+ .charts section{padding:10px 12px}
+}
+@media(max-width:960px){
+ main{grid-template-rows:auto auto auto auto minmax(0,1fr) auto;gap:6px;padding:6px 0}
+ .intro{gap:6px}.intro h1{font-size:23px}.tools{gap:6px}.tools select{padding:5px 8px;min-width:0}
+ .intro p,.change,.label svg,.charts>section:first-child p,footer span+span{display:none}
+ #cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ article{display:block;padding:8px 4px;text-align:center}
+ .label{display:block;font-size:11px}
+ .number{font-size:18px;margin:1px 0 0}.number small{font-size:11px}
+ .time{padding:5px 10px}.time button{width:30px;height:30px}
+ #switchView{display:block;padding:5px}
+ .charts .ranks,.showRanks .charts>section:first-child{display:none}
+ .showRanks .charts .ranks{display:flex}
+ .charts section{padding:9px}h2{font-size:16px}
+ 
+ .ranks .flex{flex-wrap:wrap;gap:5px}
+ 
+ main footer{font-size:10px}
+}
+
+.ranks .flex{margin-bottom:6px}
+#count{font-size:12px;color:#494949}
+#leaders{padding:0;list-style:none;margin:0;flex:1;min-height:0;display:grid;grid-auto-rows:1fr}
+.cylinder{position:relative;height:100%;border-radius:6px / 50%;background:linear-gradient(#0002,#ffffff1a 12%,#ffffff66 25%,#ffffff12 43%,transparent 56%,#0005 92%,#0003) var(--life);box-shadow:0 3px 4px #0002}
+.cylinder:after{content:"";position:absolute;right:0;top:0;height:100%;width:min(12px,36%);border-radius:50%;background:linear-gradient(110deg,#ffffff42,#0003) var(--life);box-shadow:inset 1px 0 1px #ffffff8c,inset -1px 0 1px #0005}
+#axis{display:flex;justify-content:space-between;border-top:1px solid #bcbcb6;padding-top:6px;color:#4b4b4b;font-size:11px}
+
+.ranks{container-type:size}
+.ranks h2{font-size:clamp(15px,4.4cqw,19px)}
+.ranks .flex{margin:0 0 4px}
+#axis{padding-top:3px;font-size:10px}
+.charts .ranks section{background:rgba(255,255,255,.94);padding:clamp(9px,2.2cqh,15px) clamp(12px,4cqw,18px)}
+.gdpCard{flex:0 0 clamp(215px,51cqh,305px)}
+#gains{flex:1}
+.charts{--paper:#faf7ec;--ink:#141414;--red:#c8291c;--blue:#103fb4;--yellow:#ffcd07}
+.charts section h2{display:flex;align-items:center;gap:9px;font-family:"Segoe UI",sans-serif;font-weight:800;font-size:clamp(16px,5.1cqw,22px);letter-spacing:-.035em;line-height:1.1}
+.charts section h2 b{background:var(--yellow);padding:4px 7px;font-size:.72em;font-weight:850;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+#gainKey span{display:flex;align-items:center}
+#gainKey span:first-child{text-transform:uppercase;font-size:.86em;letter-spacing:.07em}
+
+#gainKey{font-size:clamp(11px,2.9cqw,13px);color:#141414;font-weight:700;margin:.85cqh 0;display:flex;gap:15px;align-items:center}
+#gainKey span:first-child{margin-right:auto}
+.start:before,.end:before{content:"";display:inline-block;width:10px;height:10px;margin:0 5px 3px 4px;background:#c51b12;box-shadow:-1px 1px #080808,-2px 2px #080808,-3px 3px #080808,-4px 4px #080808}
+.end:before{background:#1436ad}
+#pairs{flex:1;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));min-height:0}
+.pair{display:grid;grid-template-columns:31% 1fr;align-items:center;font-size:clamp(11px,3.2cqw,14px);font-weight:600;font-variant-numeric:tabular-nums;border-top:1px solid #dcd8cb}
+.pair:first-child{border-top:2px solid #171717}
+.pair>span{line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.rangePlot{position:relative;min-width:0;height:100%;container-type:size}
+.plotScale{
+ --size:min(38px,calc(100cqh - 6px),max(19px,66cqh));
+ --depth:min(calc(var(--size)*.45),calc(100cqh - var(--size) - 2px));
+ position:absolute;inset:0 var(--size) 0 calc(var(--size) + var(--depth))
+}
+.connector{position:absolute;min-width:calc(var(--depth) + 5px);top:50%;height:3px;transform:translateY(-50%);background:#080808}
+.endpoint{
+ position:absolute;top:50%;transform:translateY(calc(-50% - var(--depth)/2));
+ width:var(--size);height:var(--size);display:grid;place-items:center;
+ font:750 clamp(7.5px,calc(var(--size)*.37),14px)/1 "Segoe UI",sans-serif;
+ letter-spacing:-.035em;color:white;background:#c51b12
+}
+.endpoint.first{right:100%}
+.endpoint.last{left:100%;background:#1436ad}
+.endpoint:before{
+ content:"";position:absolute;right:0;top:0;width:calc(100% + var(--depth));height:calc(100% + var(--depth));
+ background:#080808;pointer-events:none;
+ clip-path:polygon(var(--depth) 0,var(--depth) var(--size),100% var(--size),var(--size) 100%,0 100%,0 var(--depth))
+}
+#pairs .baseline{grid-row:1/-1;align-self:center;text-align:center;color:#514f49;font-size:13px}
+@container (max-height:460px){
+ .ranks h2{font-size:15px}.ranks section h2{font-size:15px}.ranks section h2 b{padding:2px 5px}
+ #gainKey{margin:3px 0}.pair{font-size:11px;line-height:1.05}.pair>span{font-size:10.5px;line-height:1}
+ .gdpCard{flex-basis:52cqh}
+ .charts .ranks section{padding:8px 12px}
+}
+@container (max-height:410px){
+ .gdpCard{flex-basis:51cqh}
+
+}
+
+#leaders li{display:flex;align-items:center;min-height:0}
+.trackGdp{width:100%;height:85%;max-height:44px;background:repeating-linear-gradient(to right,#deded8 0 1px,transparent 1px 25%);border-right:1px solid #deded8}
+.cylinder{display:flex;align-items:center;padding:0 15px 0 8px;background-image:linear-gradient(#0003,#ffffff42 13%,#ffffff05 33%,transparent 65%,#0004 95%,#0003)}
+.cylinder.narrow{padding:0 8px 0 3px;border-radius:3px / 50%}.cylinder.narrow:after{width:6px}.gdpLabel{min-width:0;display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;font-size:clamp(11px,3.2cqw,14px);font-weight:600;line-height:1.04;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gdpLabel.stacked{flex-direction:column;justify-content:center;gap:1px;font-size:clamp(10px,2.8cqw,12px)}
+.gdpLabel strong{font-weight:750}
+@container(max-height:460px){.trackGdp{height:90%}.gdpLabel.stacked{font-size:10px}}
+
+#cards article{border:0;box-shadow:none;background:#164ab7;color:white}
+#cards article:nth-child(2){background:#c52d1c}
+#cards article:nth-child(3){background:#ffcd07;color:#171717}
+#cards .label,#cards .change,.number small{color:inherit}
+.number{line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.number small{font-weight:500}
+.change b{color:inherit;background:#0002}
+#cards{--overlap:clamp(28px,3.6vw,58px);gap:0;isolation:isolate}
+#cards article{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;padding-inline:10px}
+#cards article:not(:last-child){margin-right:calc(-1 * var(--overlap));padding-right:calc(10px + var(--overlap))}
+#cards article+article{box-shadow:-9px 0 15px -6px #17171759}
+.number{display:flex;align-items:center;gap:10px;margin:5px 0 8px;font-size:32px}
+.number svg{width:36px;height:36px;padding:5px;border-radius:9px;background:#ffffff26;flex:none}
+#cards article:last-child svg{background:#17171712}
+@media(max-height:740px) and (min-width:961px){
+ #cards article{flex-direction:row;gap:12px}
+ .number{font-size:21px;margin:0;gap:5px}
+ .number svg{width:25px;height:25px;padding:2px}
+ .number small{font-size:12px}
+}
+@media(max-width:960px){
+ #cards{--overlap:clamp(10px,2.5vw,22px)}
+ #cards article{border-radius:12px;padding-inline:2px}
+ #cards article:not(:last-child){padding-right:calc(2px + var(--overlap))}
+ .number{font-size:clamp(14px,4.1vw,22px);margin:4px 0 0;gap:4px}
+ .number svg{width:1.2em;height:1.2em;padding:1px;border-radius:4px}
+ .number small{font-size:10px}
+}
+#summary{display:block}
+.intro h1{font-size:clamp(21px,2.65vw,32px);line-height:1.16;letter-spacing:-.035em}
+@media(max-width:1100px),(max-height:740px){#summary{font-size:12px}}
+@media(max-width:700px){#summary{font-size:11px;margin-top:3px}.intro h1{font-size:19px}}
+
+#views{display:none}
+.charts #population{background:#fff;gap:6px;padding-inline:14px}
+#population p{font-size:12px;margin:0}
+#sun{flex:1;width:100%;min-height:0;height:0}
+#sun path{stroke:#fff;stroke-width:1.2;stroke-linejoin:round}
+#sun path:hover,#sun path:focus-visible,#sun path.linked{stroke:#171717;stroke-width:2;outline:none}
+#sun text{pointer-events:none;text-anchor:middle;font-weight:650}
+#sun .segment{cursor:pointer}
+#regionKey{display:grid;gap:3px}
+#regionKey button{border:none;border-radius:0;border-top:1px solid #eae9e3;display:flex;align-items:center;gap:8px;padding:5px 2px;font-weight:500}
+#regionKey button b{margin-left:auto;font-variant-numeric:tabular-nums}
+#regionKey button:hover{background:#f5f5f1}
+@media(min-width:961px){
+ .charts{grid-template-columns:minmax(0,1.48fr) minmax(240px,1fr) clamp(330px,30vw,485px);gap:12px}
+ .charts>section h2{font-size:clamp(15px,1.32vw,19px)}
+ .mapbox{padding-left:0}
+ 
+ 
+}
+@media(max-width:960px){
+ #views{display:flex;gap:5px}
+ #views button{flex:auto;font-size:12px;padding:6px}
+ #views button[aria-pressed=true]{color:white;background:#164ab7}
+ .charts #population,.showSun .charts>section:first-child{display:none}
+ .showSun .charts #population{display:flex}
+}
+@media(max-height:790px),(max-width:1150px){
+ #regionKey button{padding:3px 1px;font-size:12px}
+ #population p{font-size:11px}
+ .charts #population{gap:3px;padding-inline:10px}
+}
+.charts>section:first-child{padding:12px}
+.charts>section:first-child h2{padding-left:4px}
+
+.charts #population,.charts #lifeMap,.charts .ranks section{
+ background:var(--paper);border-color:#bbb8ad;color:var(--ink);font-family:"Century Gothic","Segoe UI",sans-serif
+}
+.charts #lifeMap,.charts #population{gap:0;padding:clamp(10px,1.1vw,17px)}
+.charts>section h2{font-size:clamp(16px,1.5vw,22px);padding:0}
+.charts #lifeMap p,.charts #population p{
+ display:block;text-transform:uppercase;letter-spacing:.055em;font-weight:700;
+ font-size:clamp(9px,.75vw,11px);color:var(--ink);margin:5px 0 0;padding-bottom:7px;border-bottom:2px solid var(--ink)
+}
+#sun path,.land{stroke:var(--paper)}
+#sun text,.tile .value{font-weight:800}
+#sun text{font-family:"Segoe UI",sans-serif}
+#regionKey{gap:0}
+#regionKey button{background:transparent;color:var(--ink);border-color:#dcd8cb;font-family:inherit;font-weight:700}
+#regionKey button:first-child{border-top:2px solid var(--ink)}
+#regionKey button:hover{background:#f6eac2}
+#regionKey button i{border-radius:0;width:11px;height:11px}
+#count,#axis{color:var(--ink);font:700 11px "Segoe UI",sans-serif}
+.gdpCard .flex{border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:2px}
+.gdpLabel{font-family:"Segoe UI",sans-serif;font-weight:700}
+#axis{border-color:var(--ink)}
+.trackGdp{border-color:#dcd8cb;background:repeating-linear-gradient(to right,#dcd8cb 0 1px,transparent 1px 25%)}
+@media(min-width:961px) and (max-width:1150px){
+ .charts #lifeMap,.charts #population{padding-inline:9px}
+ .charts>section h2{font-size:15px;gap:6px}
+ .charts #population p{letter-spacing:0}
+}
+@container(max-height:460px){.gdpCard .flex{padding-bottom:3px;margin:0}#axis{font-size:10px}}
+</style>
+<main>
+<div class="flex intro"><div><h1>Economic Prosperity and Population Health in the Americas</h1><p id="summary">Explore life expectancy, income and population across 25 countries in the Americas · 1952–2007</p></div><div class="tools"><select id="region" aria-label="Region"><option>All regions</option></select></div></div>
+<div id="cards"></div>
+<div class="time"><button id="play" aria-label="Play timeline"></button><strong id="date"></strong><div class="track"><input type="range" min="0" max="11" value="11" id="slider" aria-label="Timeline"><div class="ticks"></div></div></div>
+<nav id="views" aria-label="Chart view"><button aria-pressed="true">Life expectancy</button><button aria-pressed="false">Population</button><button aria-pressed="false">Top 5</button></nav><div class="charts">
+<section id="lifeMap"><h2><b class="chartYear"></b> Life expectancy</h2><p>Years by country or territory</p>
+<div class="mapbox"><svg id="map" viewBox="0 0 700 700" aria-label="Life expectancy in years by country and territory"></svg></div></section>
+<section id="population" aria-labelledby="popTitle">
+<h2 id="popTitle"><b class="chartYear"></b> Population by region</h2>
+<p>Inner · Regions &nbsp; Outer · Countries</p>
+<svg id="sun" viewBox="-160 -160 320 320" aria-label="Population by region and country"></svg>
+<div id="regionKey"></div>
+</section>
+<aside class="ranks" aria-label="Country comparisons"><section class="gdpCard" aria-labelledby="gdpTitle"><div class="flex"><h2 id="gdpTitle">Top 5 by GDP per capita</h2><span id="count"></span></div>
+<ol id="leaders"></ol><div id="axis" aria-hidden="true"></div>
+</section><section id="gains" aria-labelledby="gainTitle">
+<h2 id="gainTitle">Life expectancy gains</h2>
+<div id="gainKey"><span>Years of life</span><span class="start">1952</span><span class="end">2007</span></div>
+<div id="pairs"></div></section></aside>
+</div>
+<footer><span>Source · <a href="https://www.gapminder.org/data/">Gapminder</a> · 1952–2007</span><span>Life expectancy and GDP per capita are population-weighted. GDP uses inflation-adjusted international dollars.</span></footer>
+</main><div id="tip" hidden></div>
+<script>
+const raw=[["Argentina", 1952, 62.485, 17876956, 5911.315053], ["Argentina", 1957, 64.399, 19610538, 6856.856212], ["Argentina", 1962, 65.142, 21283783, 7133.166023], ["Argentina", 1967, 65.634, 22934225, 8052.953021], ["Argentina", 1972, 67.065, 24779799, 9443.038526], ["Argentina", 1977, 68.481, 26983828, 10079.02674], ["Argentina", 1982, 69.942, 29341374, 8997.897412], ["Argentina", 1987, 70.774, 31620918, 9139.671389], ["Argentina", 1992, 71.868, 33958947, 9308.41871], ["Argentina", 1997, 73.275, 36203463, 10967.28195], ["Argentina", 2002, 74.34, 38331121, 8797.640716], ["Argentina", 2007, 75.32, 40301927, 12779.37964], ["Bolivia", 1952, 40.414, 2883315, 2677.326347], ["Bolivia", 1957, 41.89, 3211738, 2127.686326], ["Bolivia", 1962, 43.428, 3593918, 2180.972546], ["Bolivia", 1967, 45.032, 4040665, 2586.886053], ["Bolivia", 1972, 46.714, 4565872, 2980.331339], ["Bolivia", 1977, 50.023, 5079716, 3548.097832], ["Bolivia", 1982, 53.859, 5642224, 3156.510452], ["Bolivia", 1987, 57.251, 6156369, 2753.69149], ["Bolivia", 1992, 59.957, 6893451, 2961.699694], ["Bolivia", 1997, 62.05, 7693188, 3326.143191], ["Bolivia", 2002, 63.883, 8445134, 3413.26269], ["Bolivia", 2007, 65.554, 9119152, 3822.137084], ["Brazil", 1952, 50.917, 56602560, 2108.944355], ["Brazil", 1957, 53.285, 65551171, 2487.365989], ["Brazil", 1962, 55.665, 76039390, 3336.585802], ["Brazil", 1967, 57.632, 88049823, 3429.864357], ["Brazil", 1972, 59.504, 100840058, 4985.711467], ["Brazil", 1977, 61.489, 114313951, 6660.118654], ["Brazil", 1982, 63.336, 128962939, 7030.835878], ["Brazil", 1987, 65.205, 142938076, 7807.095818], ["Brazil", 1992, 67.057, 155975974, 6950.283021], ["Brazil", 1997, 69.388, 168546719, 7957.980824], ["Brazil", 2002, 71.006, 179914212, 8131.212843], ["Brazil", 2007, 72.39, 190010647, 9065.800825], ["Canada", 1952, 68.75, 14785584, 11367.16112], ["Canada", 1957, 69.96, 17010154, 12489.95006], ["Canada", 1962, 71.3, 18985849, 13462.48555], ["Canada", 1967, 72.13, 20819767, 16076.58803], ["Canada", 1972, 72.88, 22284500, 18970.57086], ["Canada", 1977, 74.21, 23796400, 22090.88306], ["Canada", 1982, 75.76, 25201900, 22898.79214], ["Canada", 1987, 76.86, 26549700, 26626.51503], ["Canada", 1992, 77.95, 28523502, 26342.88426], ["Canada", 1997, 78.61, 30305843, 28954.92589], ["Canada", 2002, 79.77, 31902268, 33328.96507], ["Canada", 2007, 80.653, 33390141, 36319.23501], ["Chile", 1952, 54.745, 6377619, 3939.978789], ["Chile", 1957, 56.074, 7048426, 4315.622723], ["Chile", 1962, 57.924, 7961258, 4519.094331], ["Chile", 1967, 60.523, 8858908, 5106.654313], ["Chile", 1972, 63.441, 9717524, 5494.024437], ["Chile", 1977, 67.052, 10599793, 4756.763836], ["Chile", 1982, 70.565, 11487112, 5095.665738], ["Chile", 1987, 72.492, 12463354, 5547.063754], ["Chile", 1992, 74.126, 13572994, 7596.125964], ["Chile", 1997, 75.816, 14599929, 10118.05318], ["Chile", 2002, 77.86, 15497046, 10778.78385], ["Chile", 2007, 78.553, 16284741, 13171.63885], ["Colombia", 1952, 50.643, 12350771, 2144.115096], ["Colombia", 1957, 55.118, 14485993, 2323.805581], ["Colombia", 1962, 57.863, 17009885, 2492.351109], ["Colombia", 1967, 59.963, 19764027, 2678.729839], ["Colombia", 1972, 61.623, 22542890, 3264.660041], ["Colombia", 1977, 63.837, 25094412, 3815.80787], ["Colombia", 1982, 66.653, 27764644, 4397.575659], ["Colombia", 1987, 67.768, 30964245, 4903.2191], ["Colombia", 1992, 68.421, 34202721, 5444.648617], ["Colombia", 1997, 70.313, 37657830, 6117.361746], ["Colombia", 2002, 71.682, 41008227, 5755.259962], ["Colombia", 2007, 72.889, 44227550, 7006.580419], ["Costa Rica", 1952, 57.206, 926317, 2627.009471], ["Costa Rica", 1957, 60.026, 1112300, 2990.010802], ["Costa Rica", 1962, 62.842, 1345187, 3460.937025], ["Costa Rica", 1967, 65.424, 1588717, 4161.727834], ["Costa Rica", 1972, 67.849, 1834796, 5118.146939], ["Costa Rica", 1977, 70.75, 2108457, 5926.876967], ["Costa Rica", 1982, 73.45, 2424367, 5262.734751], ["Costa Rica", 1987, 74.752, 2799811, 5629.915318], ["Costa Rica", 1992, 75.713, 3173216, 6160.416317], ["Costa Rica", 1997, 77.26, 3518107, 6677.045314], ["Costa Rica", 2002, 78.123, 3834934, 7723.447195], ["Costa Rica", 2007, 78.782, 4133884, 9645.06142], ["Cuba", 1952, 59.421, 6007797, 5586.53878], ["Cuba", 1957, 62.325, 6640752, 6092.174359], ["Cuba", 1962, 65.246, 7254373, 5180.75591], ["Cuba", 1967, 68.29, 8139332, 5690.268015], ["Cuba", 1972, 70.723, 8831348, 5305.445256], ["Cuba", 1977, 72.649, 9537988, 6380.494966], ["Cuba", 1982, 73.717, 9789224, 7316.918107], ["Cuba", 1987, 74.174, 10239839, 7532.924763], ["Cuba", 1992, 74.414, 10723260, 5592.843963], ["Cuba", 1997, 76.151, 10983007, 5431.990415], ["Cuba", 2002, 77.158, 11226999, 6340.646683], ["Cuba", 2007, 78.273, 11416987, 8948.102923], ["Dominican Republic", 1952, 45.928, 2491346, 1397.717137], ["Dominican Republic", 1957, 49.828, 2923186, 1544.402995], ["Dominican Republic", 1962, 53.459, 3453434, 1662.137359], ["Dominican Republic", 1967, 56.751, 4049146, 1653.723003], ["Dominican Republic", 1972, 59.631, 4671329, 2189.874499], ["Dominican Republic", 1977, 61.788, 5302800, 2681.9889], ["Dominican Republic", 1982, 63.727, 5968349, 2861.092386], ["Dominican Republic", 1987, 66.046, 6655297, 2899.842175], ["Dominican Republic", 1992, 68.457, 7351181, 3044.214214], ["Dominican Republic", 1997, 69.957, 7992357, 3614.101285], ["Dominican Republic", 2002, 70.847, 8650322, 4563.808154], ["Dominican Republic", 2007, 72.235, 9319622, 6025.374752], ["Ecuador", 1952, 48.357, 3548753, 3522.110717], ["Ecuador", 1957, 51.356, 4058385, 3780.546651], ["Ecuador", 1962, 54.64, 4681707, 4086.114078], ["Ecuador", 1967, 56.678, 5432424, 4579.074215], ["Ecuador", 1972, 58.796, 6298651, 5280.99471], ["Ecuador", 1977, 61.31, 7278866, 6679.62326], ["Ecuador", 1982, 64.342, 8365850, 7213.791267], ["Ecuador", 1987, 67.231, 9545158, 6481.776993], ["Ecuador", 1992, 69.613, 10748394, 7103.702595], ["Ecuador", 1997, 72.312, 11911819, 7429.455877], ["Ecuador", 2002, 74.173, 12921234, 5773.044512], ["Ecuador", 2007, 74.994, 13755680, 6873.262326], ["El Salvador", 1952, 45.262, 2042865, 3048.3029], ["El Salvador", 1957, 48.57, 2355805, 3421.523218], ["El Salvador", 1962, 52.307, 2747687, 3776.803627], ["El Salvador", 1967, 55.855, 3232927, 4358.595393], ["El Salvador", 1972, 58.207, 3790903, 4520.246008], ["El Salvador", 1977, 56.696, 4282586, 5138.922374], ["El Salvador", 1982, 56.604, 4474873, 4098.344175], ["El Salvador", 1987, 63.154, 4842194, 4140.442097], ["El Salvador", 1992, 66.798, 5274649, 4444.2317], ["El Salvador", 1997, 69.535, 5783439, 5154.825496], ["El Salvador", 2002, 70.734, 6353681, 5351.568666], ["El Salvador", 2007, 71.878, 6939688, 5728.353514], ["Guatemala", 1952, 42.023, 3146381, 2428.237769], ["Guatemala", 1957, 44.142, 3640876, 2617.155967], ["Guatemala", 1962, 46.954, 4208858, 2750.364446], ["Guatemala", 1967, 50.016, 4690773, 3242.531147], ["Guatemala", 1972, 53.738, 5149581, 4031.408271], ["Guatemala", 1977, 56.029, 5703430, 4879.992748], ["Guatemala", 1982, 58.137, 6395630, 4820.49479], ["Guatemala", 1987, 60.782, 7326406, 4246.485974], ["Guatemala", 1992, 63.373, 8486949, 4439.45084], ["Guatemala", 1997, 66.322, 9803875, 4684.313807], ["Guatemala", 2002, 68.978, 11178650, 4858.347495], ["Guatemala", 2007, 70.259, 12572928, 5186.050003], ["Haiti", 1952, 37.579, 3201488, 1840.366939], ["Haiti", 1957, 40.696, 3507701, 1726.887882], ["Haiti", 1962, 43.59, 3880130, 1796.589032], ["Haiti", 1967, 46.243, 4318137, 1452.057666], ["Haiti", 1972, 48.042, 4698301, 1654.456946], ["Haiti", 1977, 49.923, 4908554, 1874.298931], ["Haiti", 1982, 51.461, 5198399, 2011.159549], ["Haiti", 1987, 53.636, 5756203, 1823.015995], ["Haiti", 1992, 55.089, 6326682, 1456.309517], ["Haiti", 1997, 56.671, 6913545, 1341.726931], ["Haiti", 2002, 58.137, 7607651, 1270.364932], ["Haiti", 2007, 60.916, 8502814, 1201.637154], ["Honduras", 1952, 41.912, 1517453, 2194.926204], ["Honduras", 1957, 44.665, 1770390, 2220.487682], ["Honduras", 1962, 48.041, 2090162, 2291.156835], ["Honduras", 1967, 50.924, 2500689, 2538.269358], ["Honduras", 1972, 53.884, 2965146, 2529.842345], ["Honduras", 1977, 57.402, 3055235, 3203.208066], ["Honduras", 1982, 60.909, 3669448, 3121.760794], ["Honduras", 1987, 64.492, 4372203, 3023.096699], ["Honduras", 1992, 66.399, 5077347, 3081.694603], ["Honduras", 1997, 67.659, 5867957, 3160.454906], ["Honduras", 2002, 68.565, 6677328, 3099.72866], ["Honduras", 2007, 70.198, 7483763, 3548.330846], ["Jamaica", 1952, 58.53, 1426095, 2898.530881], ["Jamaica", 1957, 62.61, 1535090, 4756.525781], ["Jamaica", 1962, 65.61, 1665128, 5246.107524], ["Jamaica", 1967, 67.51, 1861096, 6124.703451], ["Jamaica", 1972, 69.0, 1997616, 7433.889293], ["Jamaica", 1977, 70.11, 2156814, 6650.195573], ["Jamaica", 1982, 71.21, 2298309, 6068.05135], ["Jamaica", 1987, 71.77, 2326606, 6351.237495], ["Jamaica", 1992, 71.766, 2378618, 7404.923685], ["Jamaica", 1997, 72.262, 2531311, 7121.924704], ["Jamaica", 2002, 72.047, 2664659, 6994.774861], ["Jamaica", 2007, 72.567, 2780132, 7320.880262], ["Mexico", 1952, 50.789, 30144317, 3478.125529], ["Mexico", 1957, 55.19, 35015548, 4131.546641], ["Mexico", 1962, 58.299, 41121485, 4581.609385], ["Mexico", 1967, 60.11, 47995559, 5754.733883], ["Mexico", 1972, 62.361, 55984294, 6809.40669], ["Mexico", 1977, 65.032, 63759976, 7674.929108], ["Mexico", 1982, 67.405, 71640904, 9611.147541], ["Mexico", 1987, 69.498, 80122492, 8688.156003], ["Mexico", 1992, 71.455, 88111030, 9472.384295], ["Mexico", 1997, 73.67, 95895146, 9767.29753], ["Mexico", 2002, 74.902, 102479927, 10742.44053], ["Mexico", 2007, 76.195, 108700891, 11977.57496], ["Nicaragua", 1952, 42.314, 1165790, 3112.363948], ["Nicaragua", 1957, 45.432, 1358828, 3457.415947], ["Nicaragua", 1962, 48.632, 1590597, 3634.364406], ["Nicaragua", 1967, 51.884, 1865490, 4643.393534], ["Nicaragua", 1972, 55.151, 2182908, 4688.593267], ["Nicaragua", 1977, 57.47, 2554598, 5486.371089], ["Nicaragua", 1982, 59.298, 2979423, 3470.338156], ["Nicaragua", 1987, 62.008, 3344353, 2955.984375], ["Nicaragua", 1992, 65.843, 4017939, 2170.151724], ["Nicaragua", 1997, 68.426, 4609572, 2253.023004], ["Nicaragua", 2002, 70.836, 5146848, 2474.548819], ["Nicaragua", 2007, 72.899, 5675356, 2749.320965], ["Panama", 1952, 55.191, 940080, 2480.380334], ["Panama", 1957, 59.201, 1063506, 2961.800905], ["Panama", 1962, 61.817, 1215725, 3536.540301], ["Panama", 1967, 64.071, 1405486, 4421.009084], ["Panama", 1972, 66.216, 1616384, 5364.249663], ["Panama", 1977, 68.681, 1839782, 5351.912144], ["Panama", 1982, 70.472, 2036305, 7009.601598], ["Panama", 1987, 71.523, 2253639, 7034.779161], ["Panama", 1992, 72.462, 2484997, 6618.74305], ["Panama", 1997, 73.738, 2734531, 7113.692252], ["Panama", 2002, 74.712, 2990875, 7356.031934], ["Panama", 2007, 75.537, 3242173, 9809.185636], ["Paraguay", 1952, 62.649, 1555876, 1952.308701], ["Paraguay", 1957, 63.196, 1770902, 2046.154706], ["Paraguay", 1962, 64.361, 2009813, 2148.027146], ["Paraguay", 1967, 64.951, 2287985, 2299.376311], ["Paraguay", 1972, 65.815, 2614104, 2523.337977], ["Paraguay", 1977, 66.353, 2984494, 3248.373311], ["Paraguay", 1982, 66.874, 3366439, 4258.503604], ["Paraguay", 1987, 67.378, 3886512, 3998.875695], ["Paraguay", 1992, 68.225, 4483945, 4196.411078], ["Paraguay", 1997, 69.4, 5154123, 4247.400261], ["Paraguay", 2002, 70.755, 5884491, 3783.674243], ["Paraguay", 2007, 71.752, 6667147, 4172.838464], ["Peru", 1952, 43.902, 8025700, 3758.523437], ["Peru", 1957, 46.263, 9146100, 4245.256698], ["Peru", 1962, 49.096, 10516500, 4957.037982], ["Peru", 1967, 51.445, 12132200, 5788.09333], ["Peru", 1972, 55.448, 13954700, 5937.827283], ["Peru", 1977, 58.447, 15990099, 6281.290855], ["Peru", 1982, 61.406, 18125129, 6434.501797], ["Peru", 1987, 64.134, 20195924, 6360.943444], ["Peru", 1992, 66.458, 22430449, 4446.380924], ["Peru", 1997, 68.386, 24748122, 5838.347657], ["Peru", 2002, 69.906, 26769436, 5909.020073], ["Peru", 2007, 71.421, 28674757, 7408.905561], ["Puerto Rico", 1952, 64.28, 2227000, 3081.959785], ["Puerto Rico", 1957, 68.54, 2260000, 3907.156189], ["Puerto Rico", 1962, 69.62, 2448046, 5108.34463], ["Puerto Rico", 1967, 71.1, 2648961, 6929.277714], ["Puerto Rico", 1972, 72.16, 2847132, 9123.041742], ["Puerto Rico", 1977, 73.44, 3080828, 9770.524921], ["Puerto Rico", 1982, 73.75, 3279001, 10330.98915], ["Puerto Rico", 1987, 74.63, 3444468, 12281.34191], ["Puerto Rico", 1992, 73.911, 3585176, 14641.58711], ["Puerto Rico", 1997, 74.917, 3759430, 16999.4333], ["Puerto Rico", 2002, 77.778, 3859606, 18855.60618], ["Puerto Rico", 2007, 78.746, 3942491, 19328.70901], ["Trinidad and Tobago", 1952, 59.1, 662850, 3023.271928], ["Trinidad and Tobago", 1957, 61.8, 764900, 4100.3934], ["Trinidad and Tobago", 1962, 64.9, 887498, 4997.523971], ["Trinidad and Tobago", 1967, 65.4, 960155, 5621.368472], ["Trinidad and Tobago", 1972, 65.9, 975199, 6619.551419], ["Trinidad and Tobago", 1977, 68.3, 1039009, 7899.554209], ["Trinidad and Tobago", 1982, 68.832, 1116479, 9119.528607], ["Trinidad and Tobago", 1987, 69.582, 1191336, 7388.597823], ["Trinidad and Tobago", 1992, 69.862, 1183669, 7370.990932], ["Trinidad and Tobago", 1997, 69.465, 1138101, 8792.573126], ["Trinidad and Tobago", 2002, 68.976, 1101832, 11460.60023], ["Trinidad and Tobago", 2007, 69.819, 1056608, 18008.50924], ["United States", 1952, 68.44, 157553000, 13990.48208], ["United States", 1957, 69.49, 171984000, 14847.12712], ["United States", 1962, 70.21, 186538000, 16173.14586], ["United States", 1967, 70.76, 198712000, 19530.36557], ["United States", 1972, 71.34, 209896000, 21806.03594], ["United States", 1977, 73.38, 220239000, 24072.63213], ["United States", 1982, 74.65, 232187835, 25009.55914], ["United States", 1987, 75.02, 242803533, 29884.35041], ["United States", 1992, 76.09, 256894189, 32003.93224], ["United States", 1997, 76.81, 272911760, 35767.43303], ["United States", 2002, 77.31, 287675526, 39097.09955], ["United States", 2007, 78.242, 301139947, 42951.65309], ["Uruguay", 1952, 66.071, 2252965, 5716.766744], ["Uruguay", 1957, 67.044, 2424959, 6150.772969], ["Uruguay", 1962, 68.253, 2598466, 5603.357717], ["Uruguay", 1967, 68.468, 2748579, 5444.61962], ["Uruguay", 1972, 68.673, 2829526, 5703.408898], ["Uruguay", 1977, 69.481, 2873520, 6504.339663], ["Uruguay", 1982, 70.805, 2953997, 6920.223051], ["Uruguay", 1987, 71.918, 3045153, 7452.398969], ["Uruguay", 1992, 72.752, 3149262, 8137.004775], ["Uruguay", 1997, 74.223, 3262838, 9230.240708], ["Uruguay", 2002, 75.307, 3363085, 7727.002004], ["Uruguay", 2007, 76.384, 3447496, 10611.46299], ["Venezuela", 1952, 55.088, 5439568, 7689.799761], ["Venezuela", 1957, 57.907, 6702668, 9802.466526], ["Venezuela", 1962, 60.77, 8143375, 8422.974165], ["Venezuela", 1967, 63.479, 9709552, 9541.474188], ["Venezuela", 1972, 65.712, 11515649, 10505.25966], ["Venezuela", 1977, 67.456, 13503563, 13143.95095], ["Venezuela", 1982, 68.557, 15620766, 11152.41011], ["Venezuela", 1987, 70.19, 17910182, 9883.584648], ["Venezuela", 1992, 71.15, 20265563, 10733.92631], ["Venezuela", 1997, 72.146, 22374398, 10165.49518], ["Venezuela", 2002, 72.766, 24287670, 8605.047831], ["Venezuela", 2007, 73.747, 26084662, 11415.80569]];
+const $=s=>document.querySelector(s), regions=['North America','Central America','Caribbean','South America'];
+const data=raw.map(([c,y,l,p,g])=>({c,y,l,p,g,r:['Canada','Mexico','United States'].includes(c)?0:['Costa Rica','El Salvador','Guatemala','Honduras','Nicaragua','Panama'].includes(c)?1:['Cuba','Dominican Republic','Haiti','Jamaica','Puerto Rico','Trinidad and Tobago'].includes(c)?2:3}));
+const years=[...new Set(data.map(d=>d.y))].sort(),region=$('#region'),slider=$('#slider'),tip=$('#tip'),play=$('#play');
+regions.forEach(r=>region.add(new Option(r)));
+$('.ticks').innerHTML=years.map(y=>'<span>'+y+'</span>').join('');
+const pop=p=>p>=1e6?(p/1e6).toFixed(1)+'M':(p/1000).toFixed(1)+'K',usd=g=>'$'+Math.round(g).toLocaleString('en-US'),life=l=>l.toFixed(1)+' yrs';
+
+const lifePalette=['#931d1b','#c52b20','#ec4421','#ff9223','#ffcd07','#ffdf65','#729cda','#164ab7','#102059'];
+const lifeStops=[35,45,50,55,60,65,70,75,81];
+function lifeColor(years){
+ const value=Math.max(lifeStops[0],Math.min(years,lifeStops.at(-1)));
+ const i=Math.max(1,lifeStops.findIndex(v=>v>=value));
+ const f=(value-lifeStops[i-1])/(lifeStops[i]-lifeStops[i-1]);
+ return 'rgb('+[1,3,5].map(k=>Math.round([1-f,f].reduce((sum,v,j)=>sum+v*parseInt(lifePalette[i-1+j].slice(k,k+2),16),0))).join(',')+')'
+}
+function labelInk(fill){
+ const [r,g,b]=fill.match(/[0-9]+/g).map(n=>{const c=n/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4});
+ return .2126*r+.7152*g+.0722*b>.179?'#000000':'#ffffff'
+}
+const map=$('#map');
+// Equal-area tiles, arranged from north to south and west to east.
+const tiles=[
+ ['Canada','CAN',0,0],['United States','USA',0,1],['Mexico','MEX',0,2],
+ ['Guatemala','GTM',1,2],['Honduras','HND',2,2],['El Salvador','SLV',1,3],
+ ['Nicaragua','NIC',2,3],['Costa Rica','CRI',3,3],['Panama','PAN',4,3],
+ ['Cuba','CUB',3,1],['Jamaica','JAM',3,2],['Haiti','HTI',4,1],
+ ['Dominican Republic','DOM',5,1],['Puerto Rico','PRI',6,1],['Trinidad and Tobago','TTO',6,2],
+ ['Colombia','COL',5,3],['Venezuela','VEN',6,3],['Ecuador','ECU',3,4],
+ ['Peru','PER',4,4],['Bolivia','BOL',5,4],['Brazil','BRA',6,4],
+ ['Paraguay','PRY',6,5],['Chile','CHL',4,5],['Argentina','ARG',5,6],['Uruguay','URY',6,6]
+];
+map.innerHTML=tiles.map(([name,code,x,y])=>`<g class="tile" data-name="${name}" transform="translate(${100*x} ${100*y})"><rect class="land" x="2" y="2" width="96" height="96" rx="1"/><text class="name" x="50"></text><text class="value" x="50" y="78"></text></g>`).join('');
+function labelTiles(){
+ const wide=map.clientWidth>map.clientHeight;
+ const rowCount=wide?6:7;
+ const southernRow={CHL:3,ARG:4,URY:5,PRY:6};
+ map.setAttribute('viewBox',`0 0 700 ${rowCount*100}`);
+ map.querySelectorAll('.tile').forEach((el,i)=>{
+  const [,code,x,y]=tiles[i];
+  const [col,row]=wide && code in southernRow?[southernRow[code],5]:[x,y];
+  el.setAttribute('transform',`translate(${100*col} ${100*row})`);
+ });
+ const compact=Math.min(map.clientWidth/7,map.clientHeight/rowCount)<56;
+ map.querySelectorAll('.name').forEach((el,i)=>{
+  const [name,code]=tiles[i];
+  const lines=compact?[code]:name.replace(' and ',' & ').replace(' & ','_& ').split(' ').map(v=>v.replace('_',' '));
+  el.setAttribute('font-size',compact?23:17);
+  el.innerHTML=lines.map((v,j)=>`<tspan x="50" y="${lines.length===1?37:25+19*j}">${v}</tspan>`).join('');
+  if(!compact){
+   const width=Math.max(...Array.from(el.children,t=>t.getComputedTextLength()));
+   if(width>86)el.setAttribute('font-size',17*86/width)
+  }
+ });
+}
+new ResizeObserver(labelTiles).observe(map);
+let current=[],timer;
+function clearHighlight(){
+ tip.hidden=true;
+ document.querySelectorAll('.linked').forEach(el=>el.classList.remove('linked'))
+}
+function bind(el,d){
+ el.dataset.name=d.c;
+ el.setAttribute('aria-label',d.c+' · '+d.p.toLocaleString('en-US')+' people · '+usd(d.g)+' · '+life(d.l));
+ el.onmouseenter=el.onfocus=el.onclick=e=>{
+ clearHighlight();
+ document.querySelectorAll('[data-name="'+d.c+'"]').forEach(node=>node.classList.add('linked'));
+ let box=el.getBoundingClientRect(),x=e.clientX||box.right,y=e.clientY||box.top;
+ tip.innerHTML=`<b>${d.c} · ${d.y}</b><br>Life expectancy · ${life(d.l)}<br>GDP per capita · ${usd(d.g)}<br>Population · ${d.p.toLocaleString('en-US')}`;tip.hidden=false;
+ tip.style.left=Math.max(5,x+tip.offsetWidth+18>innerWidth?x-tip.offsetWidth-12:x+12)+'px';
+ tip.style.top=Math.max(4,Math.min(innerHeight-tip.offsetHeight-6,y-45))+'px'};
+ el.onmouseleave=el.onblur=clearHighlight
+}
+function updateMap(){
+ clearHighlight();
+ map.querySelectorAll('.tile').forEach(el=>{
+  const d=current.find(row=>row.c===el.dataset.name);
+  const fill=d?lifeColor(d.l):'#dbd9d1';
+  el.querySelector('rect').setAttribute('fill',fill);
+  el.querySelector('.value').textContent=d?d.l.toFixed(1):'–';
+  el.setAttribute('fill',d?labelInk(fill):'#484742');
+  el.classList.toggle('active',!!d);
+  if(d){el.setAttribute('tabindex',0);bind(el,d)}
+  else{el.removeAttribute('tabindex');el.removeAttribute('aria-label');el.onmouseenter=el.onfocus=el.onclick=null}
+ })
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.active'))clearHighlight()})
+
+function render(){
+tip.hidden=true;
+let idx=slider.valueAsNumber,r=region.selectedIndex-1;
+slider.setAttribute('aria-valuetext',years[slider.valueAsNumber]);$('#date').textContent=years[slider.valueAsNumber];
+let series=years.map(y=>{
+let rows=data.filter(d=>d.y===y&&(r<0||d.r===r)),p=rows.reduce((a,d)=>a+d.p,0);
+return {rows,p,l:rows.reduce((a,d)=>a+d.p*d.l,0)/p,g:rows.reduce((a,d)=>a+d.p*d.g,0)/p}});
+current=series[idx].rows;
+$('#count').textContent=years[idx];
+document.querySelectorAll('.chartYear').forEach(el=>el.textContent=years[idx]);
+updateMap();
+drawPopulation(series[idx].p);
+$('#cards').innerHTML=[['p','Total population','M15 21v-2a6 6 0 0 0-12 0v2M9 10a4 4 0 1 0 0-8 4 4 0 1 0 0 8M16 3q6 3 0 7M17 14q5 1 4 7'],['l','Life expectancy','M12 21 3 12C-2 4 7 0 12 6c5-6 14-2 9 6ZM4 12h5l2-4 3 8 2-4h4'],['g','GDP per capita','M3 20h18M5 16v-4m6 4V9m6 7V6M3 9l7-5 4 1 6-4']].map(([k,title,path])=>{
+let vals=series.map(s=>s[k]),v=vals[idx],diff=v-vals[0],change=(diff>=0?'+':'')+(k==='l'?diff.toFixed(1)+' yrs':(100*diff/vals[0]).toFixed(1)+'%');
+return `<article><div class="label">${title}</div><div class="number"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"><path d="${path}"/></svg><span>${k==='p'?pop(v):k==='l'?v.toFixed(1)+' <small>years</small>':usd(v)}</span></div><div class="change">${idx?'<b>'+change+'</b> since 1952':'1952 baseline'}</div></article>`}).join('');
+rank();
+ drawGains(series[0].rows,current);
+}
+function drawGains(baseline,finalRows){
+ const first=new Map(baseline.map(d=>[d.c,d.l]));
+ const gains=finalRows.map(d=>({...d,base:first.get(d.c),gain:d.l-first.get(d.c)}))
+   .filter(d=>d.gain>0).sort((a,b)=>b.gain-a.gain).slice(0,5);
+ const comparisonYear=years[slider.valueAsNumber];
+ $('#gainTitle').innerHTML=`<b>Top ${gains.length}</b> Life expectancy gains`;
+ $('#gainKey .end').textContent=comparisonYear;
+ $('#gainKey').style.display=gains.length?'flex':'none';
+ if(!gains.length){
+  $('#gainTitle').textContent='Life expectancy gains since 1952';
+  $('#pairs').innerHTML='<div class="baseline">1952 is the baseline. Select a later year to compare gains.</div>';
+  return;
+ }
+ // Both endpoints use the same 35–85 year scale for every region.
+ $('#pairs').innerHTML=gains.map(d=>{
+   const info=`${d.c} · 1952: ${d.base.toFixed(2)} years · ${comparisonYear}: ${d.l.toFixed(2)} years · Gain: ${d.gain.toFixed(2)} years`;
+   return `<div class="pair" title="${info}" aria-label="${info}">
+   <span>${d.c.replace(' and ',' & ')}</span>
+   <div class="rangePlot"><div class="plotScale"><div class="connector" style="left:${(d.base-35)*2}%;width:${d.gain*2}%">
+   <span class="endpoint first">${d.base.toFixed(1)}</span>
+   <span class="endpoint last">${d.l.toFixed(1)}</span>
+   </div></div></div></div>`
+ }).join('');
+}
+$('#views').querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+ $('main').classList.toggle('showRanks',i===2);
+ $('main').classList.toggle('showSun',i===1);
+ $('#views').querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===button));
+});
+function drawPopulation(total){
+ const sun=$('#sun'),key=$('#regionKey'),tau=2*Math.PI;
+ const colors=['#103fb4','#ffcd07','#202020','#c8291c'];
+ const point=(radius,angle)=>[radius*Math.sin(angle),-radius*Math.cos(angle)];
+ function ring(inner,outer,a,b){
+  const end=Math.min(b,a+tau-.00001),large=end-a>Math.PI?1:0;
+  return `M${point(outer,a)} A${outer} ${outer} 0 ${large} 1 ${point(outer,end)} L${point(inner,end)} A${inner} ${inner} 0 ${large} 0 ${point(inner,a)} Z`;
+ }
+ const groups=regions.map((name,i)=>{
+  const countries=current.filter(d=>d.r===i).sort((a,b)=>b.p-a.p);
+  return {name,i,countries,p:countries.reduce((sum,d)=>sum+d.p,0)}
+ }).filter(g=>g.p);
+ const selected=groups.length===1;
+ const choose=i=>{pause();region.selectedIndex=selected?0:i+1;render()};
+ let angle=0,html='',captions='';
+ for(const g of groups){
+  const end=angle+tau*g.p/total;
+  const action=selected?'Show all regions':'Filter to '+g.name;
+  html+=`<path d="${ring(56,99,angle,end)}" fill="${colors[g.i]}" class="segment" data-region="${g.i}" tabindex="0" role="button" aria-label="${action}"><title>${g.name} · ${g.p.toLocaleString('en-US')} people · ${action}</title></path>`;
+  const [x,y]=point(77,(angle+end)/2);
+  if(end-angle>.45)captions+=`<text x="${x}" y="${y+5}" font-size="14" fill="${g.i===1?'#171717':'white'}">${Math.round(g.p/total*100)}%</text>`;
+  g.countries.forEach((d,j)=>{
+   const next=angle+tau*d.p/total;
+   const tint=[.09,.33,.55,.2,.45,.66][j%6];
+   const fill='rgb('+[1,3,5].map(k=>Math.round(parseInt(colors[g.i].slice(k,k+2),16)*(1-tint)+255*tint)).join(',')+')';
+   html+=`<path d="${ring(99,155,angle,next)}" fill="${fill}" data-name="${d.c}" class="active" tabindex="0"/>`;
+   if(next-angle>.36){
+    const [cx,cy]=point(126,(angle+next)/2);
+    captions+=`<text x="${cx}" y="${cy+5}" font-size="14" fill="${labelInk(fill)}">${tiles.find(t=>t[0]===d.c)[1]}</text>`;
+   }
+   angle=next;
+  });
+ }
+ sun.innerHTML=html+captions+`<text y="1" font-size="23">${pop(total)}</text><text y="20" font-size="13" fill="#565656">${years[slider.valueAsNumber]}</text>`;
+ sun.querySelectorAll('[data-name]').forEach(el=>bind(el,current.find(d=>d.c===el.dataset.name)));
+ sun.querySelectorAll('.segment').forEach(el=>{
+  el.onclick=()=>choose(+el.dataset.region);
+  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}};
+ });
+ key.innerHTML=groups.map(g=>`<button title="${selected?'Show all regions':'Filter to '+g.name}" data-r="${g.i}"><i style="background:${colors[g.i]}"></i>${g.name}<b>${pop(g.p)}</b></button>`).join('');
+ key.querySelectorAll('button').forEach(el=>el.onclick=()=>choose(+el.dataset.r));
+}
+function fitLabels(){
+ for(const label of document.querySelectorAll('.gdpLabel')){
+  const bar=label.parentElement;
+  if(!bar.clientWidth)continue;
+  label.classList.remove('stacked');
+  label.style.transform='';
+  const narrow=bar.clientWidth<115;
+  bar.classList.toggle('narrow',narrow);
+  const available=bar.clientWidth-(narrow?11:23);
+  const name=bar.title.split(' · ')[0];
+  label.firstElementChild.textContent=name.replace(' and ',' & ');
+  if(label.firstElementChild.offsetWidth+label.lastElementChild.offsetWidth+6>available)label.classList.add('stacked');
+  if(label.firstElementChild.offsetWidth>available*1.25){
+   label.firstElementChild.textContent=({'Trinidad and Tobago':'Trinidad & Tob.','Dominican Republic':'Dominican Rep.'})[name]||name;
+   if(label.firstElementChild.offsetWidth>available*1.3)label.firstElementChild.textContent=tiles.find(t=>t[0]===name)[1];
+  }
+  const w=Math.max(...Array.from(label.children,node=>node.offsetWidth));
+  label.style.transform=`scale(${Math.min(1,available/w)},${Math.min(1,(bar.clientHeight-1)/label.offsetHeight)})`;
+ }
+}
+new ResizeObserver(fitLabels).observe($('#leaders'));
+function rank(){
+ const top=[...current].sort((a,b)=>b.g-a.g).slice(0,5);
+ const step=Math.ceil(top[0].g/4000)*1000;
+ const ceiling=step*4;
+ $('#gdpTitle').innerHTML=`<b>Top ${top.length}</b> GDP per capita`;
+ $('#leaders').innerHTML=top.map(d=>{
+  const color=lifeColor(d.l);
+  return `<li><div class="trackGdp"><div class="cylinder" title="${d.c} · ${usd(d.g)} · Life expectancy: ${life(d.l)}" style="--life:${color};color:${labelInk(color)};width:${d.g/ceiling*100}%">
+  <div class="gdpLabel"><span>${d.c.replace(' and ',' & ')}</span><strong>${usd(d.g)}</strong></div></div></div></li>`
+ }).join('');
+ fitLabels();
+ $('#axis').innerHTML=Array.from({length:5},(_,i)=>`<span>${i?'$'+i*step/1000+'k':'$0'}</span>`).join('');
+}
+function pause(){clearInterval(timer);timer=null;play.setAttribute('aria-label','Play timeline');play.innerHTML='<svg width="16" height="16" fill="white"><path d="M4 1L15 8 4 15Z"/></svg>'}
+pause();
+play.onclick=()=>{if(timer)return pause();if(slider.valueAsNumber===11){slider.valueAsNumber=0;render()}play.innerHTML='Ⅱ';play.setAttribute('aria-label','Pause timeline');timer=setInterval(()=>{slider.valueAsNumber++;render();if(slider.valueAsNumber===11)pause()},1450)};
+region.onchange=()=>{pause();render()};slider.oninput=()=>{pause();render()};
+render();
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+if(!motion.matches){
+ const autoStart=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.intersectionRatio>=.35)){
+   autoStart.disconnect();
+   if(!timer && slider.valueAsNumber===11)play.click();
+  }
+ },{threshold:.35});
+ autoStart.observe(map);
+ for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>autoStart.disconnect(),{once:true});
+}
+</script>
+</html>
+
+
+
